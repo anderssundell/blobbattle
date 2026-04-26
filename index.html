@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Blob Battle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Main Menu -->
+        <div id="menu-screen" class="screen active">
+            <div class="menu-content">
+                <h1 class="game-title">BLOB<br><span class="title-accent">BATTLE</span></h1>
+                <div class="menu-blob-preview">
+                    <canvas id="menu-blob-canvas" width="200" height="200"></canvas>
+                    <div class="menu-blob-name" id="menu-blob-name">Blob</div>
+                </div>
+                <div class="menu-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Mynt</span>
+                        <span class="stat-value" id="menu-coins">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Level</span>
+                        <span class="stat-value" id="menu-level">1</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="btn-play">SPELA</button>
+                <button class="btn" id="btn-customize">DESIGNA BLOB</button>
+                <button class="btn" id="btn-arsenal">VAPEN</button>
+                <button class="btn" id="btn-maps">BANOR</button>
+            </div>
+        </div>
+
+        <!-- Customize Screen -->
+        <div id="customize-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back" data-back="menu">‹</button>
+                <h2>Designa din Blob</h2>
+            </div>
+            <div class="customize-content">
+                <canvas id="customize-canvas" width="240" height="240"></canvas>
+                <div class="customize-input">
+                    <label>Namn</label>
+                    <input type="text" id="blob-name-input" maxlength="12" placeholder="Blob">
+                </div>
+                <div class="customize-section">
+                    <h3>Färg</h3>
+                    <div class="color-grid" id="color-grid"></div>
+                </div>
+                <div class="customize-section">
+                    <h3>Ögon</h3>
+                    <div class="option-grid" id="eyes-grid"></div>
+                </div>
+                <div class="customize-section">
+                    <h3>Mönster</h3>
+                    <div class="option-grid" id="pattern-grid"></div>
+                </div>
+                <button class="btn btn-primary" id="btn-save-customize">SPARA</button>
+            </div>
+        </div>
+
+        <!-- Arsenal Screen -->
+        <div id="arsenal-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back" data-back="menu">‹</button>
+                <h2>Vapen</h2>
+            </div>
+            <div class="arsenal-content" id="arsenal-content"></div>
+        </div>
+
+        <!-- Maps Screen -->
+        <div id="maps-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back" data-back="menu">‹</button>
+                <h2>Välj bana</h2>
+            </div>
+            <div class="maps-content" id="maps-content"></div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <canvas id="game-canvas"></canvas>
+            <div id="hud">
+                <div class="hud-top">
+                    <div class="hud-left">
+                        <div class="hp-bar"><div class="hp-fill" id="hp-fill"></div><span id="hp-text">100</span></div>
+                        <div class="hud-stats">
+                            <span id="hud-score">Score: 0</span>
+                            <span id="hud-wave">Våg 1</span>
+                        </div>
+                    </div>
+                    <div class="hud-right">
+                        <div class="weapon-display" id="weapon-display">Pistol</div>
+                        <div class="ammo-display" id="ammo-display">∞</div>
+                        <button class="btn-pause" id="btn-pause">⏸</button>
+                    </div>
+                </div>
+                <div class="powerup-indicators" id="powerup-indicators"></div>
+                <div class="game-message" id="game-message"></div>
+            </div>
+            <div id="touch-controls">
+                <div class="touch-zone left-zone" id="left-zone">
+                    <div class="joystick" id="left-joystick">
+                        <div class="joystick-knob" id="left-knob"></div>
+                    </div>
+                </div>
+                <div class="touch-zone right-zone" id="right-zone">
+                    <div class="joystick" id="right-joystick">
+                        <div class="joystick-knob" id="right-knob"></div>
+                    </div>
+                </div>
+                <button class="action-btn dash-btn" id="btn-dash">⚡</button>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen overlay">
+            <div class="modal">
+                <h2>Pausad</h2>
+                <button class="btn btn-primary" id="btn-resume">Fortsätt</button>
+                <button class="btn" id="btn-quit">Tillbaka till meny</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen overlay">
+            <div class="modal">
+                <h2 id="gameover-title">Game Over</h2>
+                <div class="gameover-stats">
+                    <div class="stat-row"><span>Score</span><span id="final-score">0</span></div>
+                    <div class="stat-row"><span>Mynt</span><span id="final-coins">0</span></div>
+                    <div class="stat-row"><span>Vågor</span><span id="final-waves">0</span></div>
+                </div>
+                <div id="rewards-list"></div>
+                <button class="btn btn-primary" id="btn-retry">Spela igen</button>
+                <button class="btn" id="btn-menu">Meny</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/weapons.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/enemies.js"></script>
+    <script src="js/powerups.js"></script>
+    <script src="js/maps.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
